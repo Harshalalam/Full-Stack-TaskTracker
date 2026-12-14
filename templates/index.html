@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Task Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Task Tracker</h1>
+        <p>Manage your daily tasks easily.</p>
+
+        <!-- Add Task Form -->
+        <div class="task-form">
+
+            <h2>Add New Task</h2>
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter task title"
+                    required
+                >
+
+                <textarea
+                    id="description"
+                    placeholder="Enter task description"
+                ></textarea>
+
+                <label for="priority">Priority:</label>
+
+                <select id="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <label for="dueDate">Due Date:</label>
+
+                <input type="date" id="dueDate">
+
+                <button type="submit">Add Task</button>
+
+            </form>
+
+        </div>
+
+        <!-- Filter and Sorting -->
+        <div class="filters">
+
+            <select id="statusFilter">
+                <option value="">All Tasks</option>
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="done">Completed</option>
+            </select>
+
+            <select id="sortBy">
+                <option value="">Default Order</option>
+                <option value="priority">Priority</option>
+                <option value="dueDate">Due Date</option>
+            </select>
+
+        </div>
+
+        <!-- Display Tasks -->
+        <div id="taskList">
+
+            <p>Loading tasks...</p>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
